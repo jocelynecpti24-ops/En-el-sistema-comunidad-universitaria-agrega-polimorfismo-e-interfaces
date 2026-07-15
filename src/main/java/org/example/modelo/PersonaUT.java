@@ -1,6 +1,6 @@
 package org.example.modelo;
 
-    public class PersonaUT {
+    public abstract class PersonaUT {
         private String nombre;
         private String curp;
 
@@ -36,8 +36,11 @@ package org.example.modelo;
             }
         }
 
+        public abstract String mostrarTipoPersona();
+
         @Override
         public String toString() {
-            return "Nombre: " + getNombre() + " | CURP: " + getCurp();
+            return "Tipo: " + mostrarTipoPersona() + "\n" +
+                    "Nombre: " + getNombre() + " | CURP: " + getCurp();
         }
     }

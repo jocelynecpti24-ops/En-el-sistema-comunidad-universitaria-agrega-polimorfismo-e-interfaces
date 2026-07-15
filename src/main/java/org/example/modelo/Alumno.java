@@ -2,7 +2,7 @@ package org.example.modelo;
 
 import java.util.Locale;
 
-public class Alumno extends PersonaUT {
+public class Alumno extends PersonaUT implements Ensenable, Evaluable {
     private String grupo;
     private double promedio;
     private int numExpediente;
@@ -54,6 +54,21 @@ public class Alumno extends PersonaUT {
         } else {
             System.out.println("Número de expediente no válido");
         }
+    }
+
+    @Override
+    public String mostrarTipoPersona() {
+        return "Alumno";
+    }
+
+    @Override
+    public String aprender() {
+        return getNombre() + " está aprendiendo.";
+    }
+
+    @Override
+    public String recibirEvaluacion() {
+        return getNombre() + " ha recibido una evaluación.";
     }
 
     @Override

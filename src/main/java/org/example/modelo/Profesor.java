@@ -1,9 +1,7 @@
 package org.example.modelo;
 
-public class Profesor {
+public class Profesor extends PersonaUT implements Ensenador, Evaluador {
     private int numExpediente;
-    private String nombre;
-    private String curp;
     private String puesto;
     private double sueldo;
 
@@ -13,9 +11,8 @@ public class Profesor {
 
 
     public Profesor(int numExpediente, String nombre, String curp, String puesto, double sueldo) {
+        super(nombre, curp);
         this.numExpediente = numExpediente;
-        this.nombre = nombre;
-        this.curp = curp;
         this.puesto = puesto;
         this.sueldo = sueldo;
     }
@@ -26,22 +23,6 @@ public class Profesor {
 
     public void setNumExpediente(int numExpediente) {
         this.numExpediente = numExpediente;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
-    public String getCurp() {
-        return curp;
-    }
-
-    public void setCurp(String curp) {
-        this.curp = curp;
     }
 
     public String getPuesto() {
@@ -61,8 +42,23 @@ public class Profesor {
     }
 
     @Override
+    public String mostrarTipoPersona() {
+        return "Profesor";
+    }
+
+    @Override
+    public String ensenar() {
+        return getNombre() + " está enseñando.";
+    }
+
+    @Override
+    public String evaluar() {
+        return getNombre() + " está evaluando a sus alumnos.";
+    }
+
+    @Override
     public String toString() {
-        return "Profesor [Expediente=" + numExpediente + ", Nombre=" + nombre +
-                ", CURP=" + curp + ", Puesto=" + puesto + ", Sueldo=$" + sueldo + "]";
+        return "Profesor [Expediente=" + numExpediente + ", " + super.toString() +
+                ", Puesto=" + puesto + ", Sueldo=$" + sueldo + "]";
     }
 }

@@ -8,6 +8,7 @@ import java.util.ArrayList;
 
 import org.example.dao.ProfesorDAO;
 import org.example.modelo.Alumno;
+import org.example.modelo.PersonaUT;
 import org.example.modelo.Profesor;
 
 public class Menu {
@@ -140,7 +141,7 @@ public class Menu {
 
             if (profEncontrado != null) {
                 System.out.println("\n[ Profesor Encontrado ]");
-                System.out.println(profEncontrado.toString()); // Muestra los datos usando tu toString()
+                System.out.println(profEncontrado.toString());
             }
         } else {
             System.out.println("Opción inválida.");
@@ -161,13 +162,25 @@ public class Menu {
         for(Profesor profesor : profesores){
             System.out.println(profesor);
         }
+
+    }
+
+    private static void mostrarComunidadUniversitaria() {
+        ArrayList<PersonaUT> comunidad = new ArrayList<>();
+        comunidad.addAll(alumnoDAO.extraerAlumnos());
+        comunidad.addAll(profesorDAO.extraerProfesores());
+
+        System.out.println("--------comunidad universitaria--------");
+        for (PersonaUT persona : comunidad) {
+            System.out.println(persona);
+        }
     }
 
     public static void menu() throws IOException {
         int opcion = 0;
 
 
-        while (opcion != 11){
+        while (opcion != 12){
             System.out.println("\n=== MENU DE LA UNIVERSIDAD ===");
             System.out.println("1. Inscribir alumno");
             System.out.println("2. Mostrar alumnos");
@@ -179,7 +192,8 @@ public class Menu {
             System.out.println("8. Modificar un profesor");
             System.out.println("9. Dar de baja un profesor");
             System.out.println("10. Mostrar Todos los Profesores");
-            System.out.println("11. Salir");
+            System.out.println("11. Mostrar Comunidad Universitaria");
+            System.out.println("12. Salir");
             System.out.println("Elige una opcion:");
 
             opcion = Integer.parseInt(leer.readLine());
@@ -194,7 +208,8 @@ public class Menu {
                 case 8: modificarProfesor(); break;
                 case 9: darBajaProfesor(); break;
                 case 10: mostrarProfe(); break;
-                case 11:
+                case 11:mostrarComunidadUniversitaria();break;
+                case 12:
                     System.out.println("Has salido de la aplicacion.");
                     break;
                 default:
